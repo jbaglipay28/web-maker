@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Content Generator</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --ring:#e5e7eb; --accent:#2563eb;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#fff);font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Apple Color Emoji,Segoe UI Emoji;color:var(--text)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    h1{font-size:28px;margin:0 0 6px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    .grid{display:grid;gap:16px}
+    @media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}}
+    .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+    .card h2{font-size:18px;margin:0;padding:16px;border-bottom:1px solid var(--ring)}
+    .card .body{padding:16px}
+    label{display:block;font-size:12px;color:var(--muted);margin:8px 0 6px}
+    input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--ring);border-radius:10px;background:white;font-size:14px;outline:none}
+    textarea{min-height:72px}
+    .row{display:grid;gap:12px}
+    @media(min-width:700px){.row-2{grid-template-columns:1fr 1fr}.row-3{grid-template-columns:1fr 1fr 1fr}}
+    .btns{display:flex;gap:10px;flex-wrap:wrap}
+    button{appearance:none;border:1px solid var(--ring);background:white;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+    button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .file{border:1px solid var(--ring);border-radius:12px;overflow:hidden}
+    .file .head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f8fafc;border-bottom:1px solid var(--ring)}
+    .file .name{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+    .file pre{margin:0;padding:12px;max-height:280px;overflow:auto;background:#fcfdff;font-size:12px}
+    .muted{color:var(--muted);font-size:13px}
+    .footer{margin:26px 0 8px;text-align:center;color:var(--muted);font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Website Content Generator</h1>
+      <p class="lead">Enter business details → get ready‑to‑use copy, SEO tags, sitemap/robots, brand palette, and more.</p>
+    </header>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>Business Details</h2>
+        <div class="body">
+          <div class="row row-2">
+            <div>
+              <label>Business Name</label>
+              <input id="name" placeholder="Your brand" value="Acme Wellness Co.">
+            </div>
+            <div>
+              <label>Tagline</label>
+              <input id="tagline" placeholder="Short promise" value="Feel better, live brighter.">
+            </div>
+            <div>
+              <label>Industry</label>
+              <input id="industry" placeholder="e.g., Tech SaaS, Salon, Café" value="Wellness & Fitness">
+            </div>
+            <div>
+              <label>Location</label>
+              <input id="location" placeholder="City, Country" value="Makati, Philippines">
+            </div>
+            <div>
+              <label>Service Area</label>
+              <input id="serviceArea" placeholder="Where you operate" value="Metro Manila">
+            </div>
+            <div>
+              <label>Audience</label>
+              <input id="audience" placeholder="Who you serve" value="busy professionals ages 25–45 seeking convenient wellness solutions">
+            </div>
+          </div>
+
+          <div class="row row-2">
+            <div>
+              <label>Products (comma‑separated)</label>
+              <input id="products" value="vitamin packs, protein shakes, resistance bands">
+            </div>
+            <div>
+              <label>Services (comma‑separated)</label>
+              <input id="services" value="personal training, nutrition coaching, corporate wellness">
+            </div>
+          </div>
+
+          <div>
+            <label>Unique Value Proposition</label>
+            <textarea id="usp">Personalized programs with measurable results in 30 days</textarea>
+          </div>
+
+          <div class="row row-3">
+            <div>
+              <label>Tone</label>
+              <input id="tone" value="friendly, encouraging, expert">
+            </div>
+            <div>
+              <label>Goals</label>
+              <input id="goals" value="generate qualified leads, grow newsletter, book consultations">
+            </div>
+            <div>
+              <label>Brand Adjectives</label>
+              <input id="brandAdjectives" value="friendly, evidence-based, uplifting, modern, results-focused">
+            </div>
+          </div>
+
+          <div class="row row-2">
+            <div>
+              <label>Core Keywords (comma‑separated)</label>
+              <input id="keywords" value="wellness coach Manila, personal training Makati, corporate wellness Philippines, nutrition coaching">
+            </div>
+            <div>
+              <label>Business Email</label>
+              <input id="email" value="hello@acmewellness.co">
+            </div>
+          </div>
+
+          <div class="row row-2">
+            <div>
+              <label>Phone</label>
+              <input id="phone" value="+63 900 000 0000">
+            </div>
+            <div>
+              <label>Hours</label>
+              <input id="hours" value="Mon–Sat 8am–7pm">
+            </div>
+          </div>
+
+          <div class="btns" style="margin-top:10px">
+            <button class="primary" id="generateBtn">Generate</button>
+            <button id="downloadAllBtn" disabled>Download All (per file)</button>
+          </div>
+          <p class="muted" style="margin-top:8px">We’ll create page copy, SEO tags, sitemap/robots, brand palette, image prompts, and a clean page outline.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Outputs</h2>
+        <div class="body" id="outputs">
+          <p class="muted">Fill in your details and click <b>Generate</b> to see your website kit here.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer">Built for rapid website scaffolding — customize freely.</p>
+  </div>
+
+<script>
+(function(){
+  const $ = (id)=>document.getElementById(id);
+  const todayISO = () => new Date().toISOString().split('T')[0];
+  const slugify = (s)=> (s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)+/g,'');
+  const safe = (s, f='—')=> (s && String(s).trim().length>0) ? String(s).trim() : f;
+  const toTitleCase = (s)=> s.replace(/\\w\\S*/g, w => w.charAt(0).toUpperCase()+w.slice(1).toLowerCase());
+  const bulletize = (input)=> (input||'').split(/[\\n,]/g).map(s=>s.trim()).filter(Boolean).map(s=> '- '+toTitleCase(s)).join('\\n');
+  const dedupeLines = (t)=>{
+    const seen = new Set(); return t.split('\\n').map(l=>l.trim()).filter(l=>{const k=l.toLowerCase(); if(!l||seen.has(k)) return false; seen.add(k); return true}).join('\\n');
+  };
+
+  function getBiz(){
+    return {
+      name: $('name').value, tagline: $('tagline').value, industry: $('industry').value,
+      location: $('location').value, serviceArea: $('serviceArea').value, audience: $('audience').value,
+      products: $('products').value, services: $('services').value, usp: $('usp').value,
+      tone: $('tone').value, goals: $('goals').value, brandAdjectives: $('brandAdjectives').value,
+      keywords: $('keywords').value, email: $('email').value, phone: $('phone').value, hours: $('hours').value
+    };
+  }
+
+  function genHero(b){
+    return `# ${safe(b.name)}
+${safe(b.tagline)}
+
+**Serving:** ${safe(b.serviceArea || b.location)}  |  **Call:** ${safe(b.phone)}
+
+> ${safe(b.usp)}
+
+**Primary CTA:** Book a Free ${ (b.industry||'').includes('Fitness') ? 'Consultation' : 'Consult' }
+**Secondary CTA:** Explore Services`;
+  }
+
+  function genAbout(b){
+    return `## About ${safe(b.name)}
+We help ${safe(b.audience)} with ${safe(b.products)} and ${safe(b.services)}.
+
+**Our Promise:** ${safe(b.usp)}
+
+**What makes us different**
+- Human-first, ${safe(b.tone)} tone
+- ${safe(b.brandAdjectives)}
+- Based in ${safe(b.location)} with service across ${safe(b.serviceArea || b.location)}`;
+  }
+
+  function genServices(b){
+    const items = bulletize(b.services||'');
+    return `## Services
+${items}
+
+**Popular Packages**
+- Starter — great for trying us out
+- Growth — best value for ongoing support
+- Pro — the full, done-for-you solution`;
+  }
+
+  function genProducts(b){
+    const items = bulletize(b.products||'');
+    return `## Products
+${items}
+
+**Guarantee:** Quality checked, easy returns within 30 days.`;
+  }
+
+  function genFAQs(b){
+    return `## FAQs
+- **What areas do you cover?** ${safe(b.serviceArea || b.location)}.
+- **How do I get started?** Click “Book a Free Consultation” and choose a time.
+- **Do you offer custom plans?** Yes — we tailor everything around your goals.
+- **What if I’m not satisfied?** We’ll make it right or refund according to our policy.`;
+  }
+
+  function genContact(b){
+    return `## Contact
+**Email:** ${safe(b.email)}
+**Phone:** ${safe(b.phone)}
+**Address:** ${safe(b.location)}
+**Hours:** ${safe(b.hours)}
+
+**Contact Form Fields:** Name, Email, Phone, Message, Service Interest.`;
+  }
+
+  function genSEO(b){
+    const kw = (b.keywords||'').split(',').map(s=>s.trim()).filter(Boolean);
+    const title = (`${safe(b.name)} — ${safe(b.tagline)}`).slice(0,60);
+    const description = (`Discover ${safe(b.name)} in ${safe(b.location)}. ${safe(b.usp)}.`).slice(0,155);
+    const url = `https://www.${slugify(b.name)}.com/`;
+    return {kw,title,description,url};
+  }
+
+  function genOpenGraph(b){
+    const seo = genSEO(b);
+    return `<!-- Open Graph / Social -->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="${seo.title}"/>
+<meta property="og:description" content="${seo.description}"/>
+<meta property="og:url" content="${seo.url}"/>
+<meta property="og:image" content="${seo.url}og-image.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="${seo.title}"/>
+<meta name="twitter:description" content="${seo.description}"/>
+<meta name="twitter:image" content="${seo.url}og-image.jpg"/>`;
+  }
+
+  function genJSONLD(b){
+    const obj = {
+      "@context":"https://schema.org",
+      "@type":"LocalBusiness",
+      name: safe(b.name),
+      description: `${safe(b.tagline)} — ${safe(b.usp)}`,
+      url: `https://www.${slugify(b.name)}.com/`,
+      telephone: safe(b.phone),
+      email: safe(b.email),
+      address: {"@type":"PostalAddress", addressLocality: safe(b.location), addressCountry:"PH"},
+      areaServed: safe(b.serviceArea || b.location),
+      sameAs: [],
+      openingHours: safe(b.hours)
+    };
+    return `<script type="application/ld+json">${JSON.stringify(obj,null,2)}</script>`;
+  }
+
+  function genSitemap(b){
+    const base = `https://www.${slugify(b.name)}.com`;
+    const paths = ["/","/about","/services","/products","/pricing","/blog","/contact","/privacy","/terms"];
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map(p=>`  <url>
+    <loc>${base}${p}</loc>
+    <lastmod>${todayISO()}</lastmod>
+    <changefreq>${p === "/blog" ? "weekly":"monthly"}</changefreq>
+    <priority>${p === "/" ? "1.0":"0.7"}</priority>
+  </url>`).join("\\n")}
+</urlset>`;
+  }
+
+  function genRobots(b){
+    const base = `https://www.${slugify(b.name)}.com`;
+    return `User-agent: *
+Allow: /
+Sitemap: ${base}/sitemap.xml`;
+  }
+
+  function genWireframe(b){
+    return `# Page Outline (Wireframe)
+
+**Header:** Logo • Nav (Home, About, Services, Products, Pricing, Blog, Contact) • CTA Button
+
+**Hero:** Headline + Subheadline (from tagline + USP) • Primary CTA • Secondary CTA • Social proof strip
+
+**Value Props:** 3–4 cards highlighting ${safe(b.brandAdjectives)} strengths
+
+**Featured Services:** 3–6 service cards with icon, blurb, CTA
+
+**Process:** 3-step strip (Book → Plan → Results)
+
+**Testimonials:** 3 quotes with names/titles
+
+**Pricing:** 3 tiers with features and CTA
+
+**FAQ:** Top questions
+
+**Footer:** Quick links • Contact • Newsletter signup • Policies`;
+  }
+
+  function genPalette(b){
+    const base = (b.industry||'').toLowerCase();
+    let primary="#2563eb", accent="#22c55e", neutral="#0f172a";
+    if(base.includes('wellness')||base.includes('health')){primary="#0ea5e9";accent="#10b981";neutral="#164e63";}
+    else if(base.includes('tech')||base.includes('software')){primary="#7c3aed";accent="#06b6d4";neutral="#0b1020";}
+    else if(base.includes('food')||base.includes('restaurant')){primary="#dc2626";accent="#f59e0b";neutral="#1f2937";}
+    return `**Color Palette**
+- Primary: ${primary}
+- Accent: ${accent}
+- Neutral: ${neutral}
+
+**Typography**
+- Headings: Inter, Semibold
+- Body: Inter, Regular
+- Accents: JetBrains Mono for code/technical`;
+  }
+
+  function genImagePrompts(b){
+    return `## Image Prompts
+- Hero photo: "${safe(b.industry)} in ${safe(b.location)}, modern, natural light, ${safe(b.brandAdjectives)}, wide composition, website hero"
+- Lifestyle: "${safe(b.audience)}, using ${safe(b.products)}, authentic, candid, warm"
+- Service banners: "${safe(b.services)}, crisp icons, flat illustration, minimal"`;
+  }
+
+  function makeFiles(b){
+    const seo = genSEO(b);
+    const files = {
+      "content/home.md": [genHero(b), "\\n\\n", genWireframe(b), "\\n\\n", `## Navigation & Footer
+**Nav:** Home • About • Services • Products • Pricing • Blog • Contact
+
+**Footer Links:** Privacy • Terms • Refunds • Careers • Support`].join(''),
+      "content/about.md": genAbout(b),
+      "content/services.md": genServices(b),
+      "content/products.md": genProducts(b),
+      "content/faq.md": genFAQs(b),
+      "content/pricing.md": `## Pricing
+**Starter — ₱3,990/mo**
+- Essentials to get going
+- Email support
+
+**Growth — ₱7,990/mo**
+- Most popular
+- Priority support
+
+**Pro — ₱14,990/mo**
+- Advanced features
+- Dedicated manager`,
+      "content/contact.md": genContact(b),
+      "content/brand.md": genPalette(b),
+      "content/image-prompts.md": genImagePrompts(b),
+      "seo/meta.html": `<!-- Basic Meta -->
+<title>${seo.title}</title>
+<meta name="description" content="${seo.description}"/>
+<meta name="keywords" content="${seo.kw.join(", ")}"/>
+<link rel="canonical" href="${seo.url}"/>
+${genOpenGraph(b)}
+${genJSONLD(b)}`,
+      "public/sitemap.xml": genSitemap(b),
+      "public/robots.txt": genRobots(b)
+    };
+    // de-dupe lines
+    const cleaned={}; Object.entries(files).forEach(([k,v])=> cleaned[k]=dedupeLines(v));
+    return cleaned;
+  }
+
+  function download(filename, text, type="text/plain"){
+    const blob = new Blob([text], {type});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function renderFiles(files, bizName){
+    const outputs = $('outputs');
+    outputs.innerHTML = '';
+    Object.entries(files).forEach(([path,content])=>{
+      const wrap = document.createElement('div'); wrap.className='file'; 
+      const head = document.createElement('div'); head.className='head';
+      const name = document.createElement('div'); name.className='name'; name.textContent = path;
+      const actions = document.createElement('div'); actions.className='btns';
+      const copyBtn = document.createElement('button'); copyBtn.textContent='Copy';
+      const saveBtn = document.createElement('button'); saveBtn.textContent='Save';
+      copyBtn.onclick = async ()=>{ try{ await navigator.clipboard.writeText(content); copyBtn.textContent='Copied'; setTimeout(()=>copyBtn.textContent='Copy',1200);}catch(e){ alert('Copy failed'); } };
+      saveBtn.onclick = ()=>{ const fname = path.split('/').pop(); const safeName = `${slugify(bizName)}-${fname}`; download(safeName, content); };
+      actions.appendChild(copyBtn); actions.appendChild(saveBtn);
+      head.appendChild(name); head.appendChild(actions);
+      const pre = document.createElement('pre'); pre.textContent = content;
+      wrap.appendChild(head); wrap.appendChild(pre);
+      outputs.appendChild(wrap);
+    });
+  }
+
+  $('generateBtn').addEventListener('click', ()=>{
+    const biz = getBiz();
+    const files = makeFiles(biz);
+    renderFiles(files, biz.name);
+    $('downloadAllBtn').disabled = false;
+    $('downloadAllBtn').onclick = ()=>{
+      Object.entries(files).forEach(([path, content])=>{
+        const fname = path.split('/').pop();
+        const safeName = `${slugify(biz.name)}-${fname}`;
+        download(safeName, content);
+      });
+    };
+  });
+})();
+</script>
+</body>
+</html>

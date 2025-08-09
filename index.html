@@ -272,11 +272,11 @@ ${items}
     const paths = ["/","/about","/services","/products","/pricing","/blog","/contact","/privacy","/terms"];
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map(p=>`  <url>
+${paths.map(p => `  <url>
     <loc>${base}${p}</loc>
     <lastmod>${todayISO()}</lastmod>
-    <changefreq>${p === "/blog" ? "weekly":"monthly"}</changefreq>
-    <priority>${p === "/" ? "1.0":"0.7"}</priority>
+    <changefreq>${p === "/blog" ? "weekly" : "monthly"}</changefreq>
+    <priority>${p === "/" ? "1.0" : "0.7"}</priority>
   </url>`).join("\\n")}
 </urlset>`;
   }
@@ -370,7 +370,6 @@ ${genJSONLD(b)}`,
       "public/sitemap.xml": genSitemap(b),
       "public/robots.txt": genRobots(b)
     };
-    // de-dupe lines
     const cleaned={}; Object.entries(files).forEach(([k,v])=> cleaned[k]=dedupeLines(v));
     return cleaned;
   }
